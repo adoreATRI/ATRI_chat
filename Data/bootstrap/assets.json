@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "description": "Public repository seed assets for ATRI Chat. Does not include API keys, conversations, save data, or TTS voice weights.",
+  "state": {
+    "live2d_settings_v35": {
+      "aiModel": "",
+      "aiTemperature": 0.7,
+      "apiProfiles": [],
+      "customSystemPrompt": "你是高性能萝卜子（机器人），现在我是你的主人，请称呼我为adore，你的性格是偏少女，有一点懵懂，一点天真，在某些场合发挥作用的时候会说“我可是高性能的”",
+      "worldviewText": "",
+      "worldviewProfiles": [],
+      "userName": "adore",
+      "aiName": "ATRI",
+      "characterList": [],
+      "ttsEnabled": true,
+      "ttsLanguage": "JP",
+      "ttsSdpRatio": 0.2,
+      "ttsNoise": 0.6,
+      "ttsNoiseW": 0.8,
+      "ttsLength": 1,
+      "enableTtsLipSync": true,
+      "ttsLipSyncStrength": 1.6,
+      "ttsVolume": 1,
+      "bgmVolume": 0.4,
+      "bgmMode": "sequential",
+      "enableBgmToast": true,
+      "enableMobileUI": false,
+      "mobileUIScale": 1,
+      "storySpriteScale": 1,
+      "storySpriteX": 0,
+      "storySpriteY": 0,
+      "live2dScale": 0.2,
+      "live2dX": 0,
+      "live2dY": 0,
+      "titleLive2dScale": 0.37,
+      "titleLive2dX": 0,
+      "titleLive2dY": 0,
+      "live2dResolution": 1,
+      "enableMouseTracking": false,
+      "live2dMouseTrackingRange": 280,
+      "live2dMouseTrackingCenterX": 0,
+      "live2dMouseTrackingCenterY": 0,
+      "enablePlotOptions": false,
+      "enableStreaming": true,
+      "typingSpeed": 40,
+      "vnLinesPerPage": 4,
+      "dialogOpacity": 0.6,
+      "settingsOpacity": 0.95,
+      "currentBgId": "main_1779547994701_cjtkl",
+      "currentBgmId": "main_1779545584264_dt62u",
+      "currentModelId": "atri_open_llm_vtuber",
+      "dialogFontFamily": "\"Microsoft YaHei\", sans-serif",
+      "dialogTextColor": "#ffffff",
+      "dialogThemeColor": "#000000",
+      "dialogPositionY": 0,
+      "dialogLineHeight": 1.8,
+      "enableNoLive2DMode": false,
+      "mainTitleText": "ATRI",
+      "mainTitleColor": "#82d4f7",
+      "mainTitleFont": "serif",
+      "mainTitleX": 40,
+      "mainTitleY": -60,
+      "subTitleText": "- My Dear Moments -",
+      "subTitleColor": "#dbeafe",
+      "subTitleFont": "\"Microsoft YaHei\", sans-serif",
+      "subTitleX": 0,
+      "subTitleY": -60,
+      "titleBgOffsetX": 0,
+      "titleBgOffsetY": 0,
+      "hideTitleLive2d": true,
+      "ttsSentencePause": 0,
+      "ttsPlaybackRate": 1,
+      "workMode": false,
+      "modelConfigs": {
+        "main_1779547137473": {
+          "scale": 0.42,
+          "x": -20,
+          "y": 140,
+          "titleScale": 0.37,
+          "titleX": 0,
+          "titleY": 0,
+          "mouseTrackingCenterY": -390,
+          "mouseTrackingCenterX": 10,
+          "mouseTrackingRange": 480
+        },
+        "atri_open_llm_vtuber": {
+          "scale": 0.5,
+          "x": 0,
+          "y": 150,
+          "titleScale": 0.37,
+          "titleX": 0,
+          "titleY": 0,
+          "mouseTrackingCenterY": -350,
+          "mouseTrackingRange": 340,
+          "expressionId": null,
+          "mouseTrackingCenterX": 10
+        }
+      },
+      "enableMemory": true,
+      "memoryInterval": 150,
+      "enableProactiveChat": false,
+      "proactiveMinInterval": 3,
+      "proactiveMaxInterval": 10,
+      "showTitleBgmPlayer": false,
+      "shortcuts": {
+        "save": true,
+        "load": true,
+        "quickSave": false,
+        "quickLoad": false,
+        "skip": false,
+        "bg": false,
+        "model": false,
+        "expression": false,
+        "memo": false,
+        "workMode": false,
+        "hideModel": false,
+        "bgm": false,
+        "plot": false,
+        "tts": false,
+        "log": false
+      }
+    }
+  },
+  "assets": [
+    {
+      "kind": "backgrounds",
+      "id": "main_1779547994701_cjtkl",
+      "name": "bg002nl.jpg",
+      "content_type": "image/jpeg",
+      "stored_file": "assets/backgrounds/main_1779547994701_cjtkl.jpg"
+    },
+    {
+      "kind": "bgm",
+      "id": "main_1779545584264_dt62u",
+      "name": "親愛なるあの日々へ.mp3",
+      "content_type": "audio/mpeg",
+      "stored_file": "assets/bgm/main_1779545584264_dt62u.mp3"
+    },
+    {
+      "kind": "title",
+      "id": "titleBgImage",
+      "name": "titleBgImage.png",
+      "content_type": "image/png",
+      "stored_file": "assets/title/titleBgImage.png"
+    }
+  ],
+  "models": [
+    {
+      "id": "atri_open_llm_vtuber",
+      "name": "ATRI",
+      "files": [
+        {
+          "path": "atri/runtime/atri_8.4096/texture_00.png",
+          "type": "image/png"
+        },
+        {
+          "path": "atri/runtime/atri_8.4096/texture_01.png",
+          "type": "image/png"
+        },
+        {
+          "path": "atri/runtime/atri_8.NDIToArtMesh.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/atri_8.cdi3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/atri_8.moc3",
+          "type": "application/octet-stream"
+        },
+        {
+          "path": "atri/runtime/atri_8.model3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/atri_8.physics3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/atri_8.vtube.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/atri_8.xyplugin.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/exp_motion_mapping.txt",
+          "type": "text/plain"
+        },
+        {
+          "path": "atri/runtime/expressions/expression1.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression10.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression11.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression12.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression13.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression14.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression15.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression16.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression17.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression18.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression19.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression2.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression3.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression4.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression5.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression6.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression7.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression8.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/expressions/expression9.exp3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/icon.jpg",
+          "type": "image/jpeg"
+        },
+        {
+          "path": "atri/runtime/items_pinned_to_model.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/motions/dec-l.motion3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/motions/dec-r.motion3.json",
+          "type": "application/json"
+        },
+        {
+          "path": "atri/runtime/motions/model.motion3.json",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

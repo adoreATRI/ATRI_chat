@@ -1,0 +1,43 @@
+{
+  "name": "atri-chat",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "serve": "node server/server.mjs",
+    "tts": "node server/start-tts.mjs",
+    "start": "npm run build && node server/start-all.mjs",
+    "data:export": "node tools/data-package.mjs export",
+    "data:import": "node tools/data-package.mjs import",
+    "changelog": "node tools/update-changelog.mjs",
+    "setup:tts": "node tools/setup-bert-vits2.mjs",
+    "deploy": "node tools/deploy.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^1.22.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.2",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^6.0.3",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^10.6.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.3",
+    "globals": "^17.7.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^4.3.2",
+    "vite": "^8.1.2"
+  }
+}

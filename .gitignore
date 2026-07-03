@@ -1,0 +1,48 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+.env
+
+# Host-side private runtime data. Public seed assets are controlled by Data/.gitignore.
+Data/config/secret.env
+Data/database/
+Data/tts/
+Data/backups/
+
+# Local Bert-VITS2 runtime and downloaded inference assets.
+services/Bert-VITS2/
+services/.downloads/
+
+# Local deployment ZIP files may contain conversations and voice weights.
+exports/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# vibe coding
+.agents/
+.codex/
+
+# TODO
+TODO.md
+
+# Local story/reference extracts from user-provided documents.
+docs/story/atri-my-dear-moments.txt

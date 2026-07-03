@@ -1,0 +1,23 @@
+{
+  "host": "0.0.0.0",
+  "port": 8620,
+  "ai": {
+    "provider": "deepseek",
+    "model": "deepseek-v4-flash",
+    "thinking": false,
+    "temperature": 0.7
+  },
+  "tts": {
+    "enabled": true,
+    "provider": "bert-vits2",
+    "baseUrl": "http://127.0.0.1:5000",
+    "endpoint": "/voice",
+    "modelId": 0,
+    "speaker": "ATRI",
+    "language": "JP",
+    "sdpRatio": 0.2,
+    "noise": 0.6,
+    "noiseW": 0.8,
+    "length": 1.0
+  }
+}
