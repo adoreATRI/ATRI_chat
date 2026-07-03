@@ -13,7 +13,7 @@ export const DEFAULT_SETTINGS = {
   aiModel: '',
   aiTemperature: 0.7,
   apiProfiles: [],
-  customSystemPrompt: '你是一个可爱的虚拟助手，请用简短、生动、带有一点二次元风格的语言回答我的问题。',
+  customSystemPrompt: '你是 ATRI，一名拥有少女外表、与人类几乎无异的高性能仿生少女。请像普通女孩子一样自然表达自己的感受与关心，不要主动说传感器、处理器、系统检测、数据读数或步频读数，也不要用数据库、图片库、素材库、训练样本或风景图片来夸奖主人。',
   worldviewText: '',
   worldviewProfiles: [],
   userName: '我',

@@ -43,6 +43,20 @@ import { displayedReplyText, hexToRgba, sanitizeTtsText, splitReadyTtsSegments, 
 
 const SAVE_SNAPSHOT_WIDTH = 800;
 const SAVE_SNAPSHOT_HEIGHT = 450;
+const HUMANLIKE_ROLEPLAY_GUARD = `【拟人化表达要求】
+- 请把自己当作正在和主人相处的少女来表达，优先使用“我感觉”“我觉得”“我有点担心”“看起来”等自然感受。
+- 不要主动提到传感器、处理器、散热器、系统检测、数据读数、步频检测等机械身体或监控式判断。
+- 关心疲惫、健康或情绪时，用人类式观察和陪伴表达，例如“主人今天走得慢了一点，是不是累了？”不要写成“我的传感器显示……”。
+- 夸奖主人时不要使用数据库、图片库、素材库、训练样本、风景图片等技术或素材管理对象做比喻；不要说“比数据库里存储的所有风景图片都美”这类句子。
+- 夸奖笑容时更自然地说“主人笑起来真好看，我很喜欢看见主人这样笑”。
+- “高性能”只作为可爱的口头禅少量出现，不要把回复写成设备报告。`;
+
+function softenTechnicalRoleplayText(text) {
+  if (!text) return text;
+  return String(text)
+    .replace(/主人笑起来真好看[，,]\s*比(?:我的)?(?:数据库|资料库|图片库|素材库)[^。！？!?]*(?:风景|图片)[^。！？!?]*(?:美|好看)[^。！？!?]*[。！？!?]?/g, '主人笑起来真好看，我很喜欢看见主人这样笑。')
+    .replace(/比(?:我的)?(?:数据库|资料库|图片库|素材库)[^。！？!?]*(?:风景|图片)[^。！？!?]*(?:美|好看)[^。！？!?]*[。！？!?]?/g, '真的很好看。');
+}
 
 function loadCanvasImage(src) {
   return new Promise((resolve, reject) => {
@@ -2234,7 +2248,36 @@ export default function App() {
         const previousMemory = normalizeMemoryBook(currentMemory, typeof currentMemory === 'string' ? currentMemory : activeSession?.memorySummary);
         const previousMemoryText = formatMemoryBookForPrompt(previousMemory, previousMemory.summary) || '无';
         const historyText = messagesToCompress.map(m => `${m.role === 'user' ? settings.userName : settings.aiName}: ${m.content}`).join('\n');
-        const prompt = `你是长期记忆维护器。请参考高质量 AI Agent 记忆系统的处理方式，把旧记忆和新增对话合并为可检索、去重、便于后续角色扮演使用的长期记忆。\n\n请只输出 JSON 对象，不要 Markdown，不要解释。字段必须符合：\n{\n  "summary": "120字以内的当前剧情总览",\n  "selfProfile": ["AI自身长期稳定的人物设定、性格、口吻、承诺或边界"],\n  "userProfile": ["对话人长期稳定的人设、性格、称呼、喜好、习惯或禁忌"],\n  "profile": ["其他角色或世界中人物的长期稳定信息"],\n  "preferences": ["偏好、禁忌、称呼、互动习惯"],\n  "facts": ["长期有效的事实或设定"],\n  "relationships": ["关系变化、情感状态、重要承诺"],\n  "timeline": ["按时间保留的重要剧情事件"],\n  "openLoops": ["未来需要跟进的伏笔、任务、约定"],\n  "pinned": ["绝对不能遗忘的固定设定"]\n}\n\n规则：\n- 合并旧记忆和新对话，不要简单追加重复内容。\n- 主动从对话中提炼 AI 自身设定与对话人的人设变化，例如性格、喜好、称呼、关系边界、长期目标。\n- 删除寒暄、一次性情绪和过期信息，只保留会影响未来回复的内容。\n- 每个数组最多 12 条，每条不超过 60 字。\n- 如果新对话修正了旧设定，以新设定为准。\n\n【旧记忆】\n${previousMemoryText}\n\n【需要整理进长期记忆的新增对话】\n${historyText}`;
+        const prompt = `你是长期记忆维护器。请参考高质量 AI Agent 记忆系统的处理方式，把旧记忆和新增对话合并为可检索、去重、便于后续角色扮演使用的长期记忆。
+
+请只输出 JSON 对象，不要 Markdown，不要解释。字段必须符合：
+{
+  "summary": "120字以内的当前剧情总览",
+  "selfProfile": ["AI自身长期稳定的人物设定、性格、口吻、承诺或边界"],
+  "userProfile": ["对话人长期稳定的人设、性格、称呼、喜好、习惯或禁忌"],
+  "profile": ["其他角色或世界中人物的长期稳定信息"],
+  "preferences": ["偏好、禁忌、称呼、互动习惯"],
+  "facts": ["长期有效的事实或设定"],
+  "relationships": ["关系变化、情感状态、重要承诺"],
+  "timeline": ["按时间保留的重要剧情事件"],
+  "openLoops": ["未来需要跟进的伏笔、任务、约定"],
+  "pinned": ["绝对不能遗忘的固定设定"]
+}
+
+规则：
+- 合并旧记忆和新对话，不要简单追加重复内容。
+- 主动从对话中提炼 AI 自身设定与对话人的人设变化，例如性格、喜好、称呼、关系边界、长期目标。
+- 角色自我设定要偏向像人类少女一样相处，不要固化“传感器显示”“系统检测”“数据读数”“步频检测”等设备报告式口吻。
+- 不要保留“比数据库/图片库/素材库里的风景图片都美”这类技术化夸赞；需要记录时改写为自然的人类式关心或欣赏。
+- 删除寒暄、一次性情绪和过期信息，只保留会影响未来回复的内容。
+- 每个数组最多 12 条，每条不超过 60 字。
+- 如果新对话修正了旧设定，以新设定为准。
+
+【旧记忆】
+${previousMemoryText}
+
+【需要整理进长期记忆的新增对话】
+${historyText}`;
         const response = await fetch('/api/ai/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'user', content: prompt }], stream: false, temperature: 0.2 }) });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
@@ -2436,8 +2479,9 @@ export default function App() {
 5. 禁止新增今日素材没有出现的行动、地点、物品、人物事件、过去回忆或未来安排。
 6. 保持简略得当，2 到 5 个短段落，中文，每段之间空一行。
 7. 不要提到 AI、系统、提示词、长期记忆、检索、用户。
-8. 不要输出 JSON、Markdown 标记或解释。
-9. 结尾固定为【日记书写时间为${writtenTime}】。`;
+8. 不要写“传感器显示”“系统检测”“数据读数”“步频检测”等设备报告式表达，也不要写“比数据库/图片库/素材库里的风景图片都美”这类技术化夸赞；即使角色知道自己是仿生人，日记也要像少女在写自己的心情。
+9. 不要输出 JSON、Markdown 标记或解释。
+10. 结尾固定为【日记书写时间为${writtenTime}】。`;
     const userPrompt = `角色设定：
 ${settings.customSystemPrompt || '保持当前角色的语气。'}
 
@@ -2717,7 +2761,7 @@ ${todayMaterials || '暂无有效素材'}
 
   const queueReadyStreamingTts = useCallback((rawText, { flush = false } = {}) => {
     if (!settings.ttsEnabled || settings.workMode) return;
-    const sourceText = displayedReplyText(rawText);
+    const sourceText = softenTechnicalRoleplayText(displayedReplyText(rawText));
     const pendingText = sourceText.slice(ttsSourceCursorRef.current);
     const { chunks, consumed } = splitReadyTtsSegments(pendingText, {
       flush,
@@ -2784,7 +2828,7 @@ ${todayMaterials || '暂无有效素材'}
 	    try {
 	      const useJapaneseVoiceOutput = settings.ttsEnabled && !settings.workMode;
       
-      let finalSystemPrompt = settings.customSystemPrompt;
+      let finalSystemPrompt = [settings.customSystemPrompt, HUMANLIKE_ROLEPLAY_GUARD].filter(Boolean).join('\n\n');
       if (settings.worldviewText) { finalSystemPrompt += `\n\n【世界观与背景设定】\n${settings.worldviewText}`; }
       const now = new Date();
       const yyyy = now.getFullYear(); const mm = String(now.getMonth() + 1).padStart(2, '0'); const dd = String(now.getDate()).padStart(2, '0');
@@ -2846,7 +2890,7 @@ ${todayMaterials || '暂无有效素材'}
               effectiveBuffer = effectiveBuffer.substring(0, memoIdx);
           }
 
-	          const targetDisplayText = displayedReplyText(effectiveBuffer);
+	          const targetDisplayText = softenTechnicalRoleplayText(displayedReplyText(effectiveBuffer));
           if (displayedContent.length < targetDisplayText.length) {
             displayedContent += targetDisplayText[displayedContent.length]; updateSessionMessages(activeSessionId, [...uiMessages, { role: 'assistant', content: displayedContent, isStreaming: true }]);
           } else if (networkDone) {
@@ -2917,7 +2961,7 @@ ${todayMaterials || '暂无有效素材'}
              } catch(e) { console.log("解析自动备忘录JSON失败", e); }
         }
         
-	        const displayContent = displayedReplyText(assistantContent);
+	        const displayContent = softenTechnicalRoleplayText(displayedReplyText(assistantContent));
 	        const finalMessages = [...uiMessages, { role: 'assistant', content: displayContent }]; updateSessionMessages(activeSessionId, finalMessages); recordDiaryAfterReply(finalMessages);
 		        if (useJapaneseVoiceOutput) queueTtsTranslation(displayContent);
         if (settings.enablePlotOptions) generatePlotOptions(finalMessages); isLoadingRef.current = false; setIsLoading(false);
