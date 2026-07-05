@@ -14,6 +14,10 @@ This project follows Conventional Commits. Use commit scopes such as `feat(setti
 - Shortcut visibility settings for memory and diary buttons.
 - Host shutdown API for the in-game exit flow.
 - Lightweight topic-based recall for long-memory and diary snippets during chat.
+- OneBot 11 compatible QQ bot webhook with recent-save memory context and QQ save commands.
+- Optional NapCatQQ auto-launch when QQ chat is enabled.
+- Dedicated QQ chat save state with manual and 10-minute automatic persistence.
+- Optional QQ proactive chat scheduler with idle checks, quiet hours, daily limits, and per-session toggle commands.
 
 ### Changed
 
@@ -30,6 +34,7 @@ This project follows Conventional Commits. Use commit scopes such as `feat(setti
 - Long memory now separates AI self profile, user profile, and other character profile fields.
 - Long dialogue text now slides by keeping the latest visible lines instead of jumping through discrete pages.
 - Save data is only written by explicit user actions such as S, QS, or choosing a save slot.
+- QQ save commands now write to a dedicated QQ save instead of regular SAVE slots.
 
 ### Fixed
 

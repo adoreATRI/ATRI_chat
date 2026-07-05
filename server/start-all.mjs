@@ -50,6 +50,7 @@ function stop(code = 0) {
 process.on('SIGINT', () => stop(130));
 process.on('SIGTERM', () => stop(143));
 
-console.log('正在启动 Bert-VITS2 与 ATRI Chat 主机服务...');
+console.log('正在启动 NapCatQQ、Bert-VITS2 与 ATRI Chat 主机服务...');
+launch('server/start-napcat.mjs', { required: false, name: 'NapCatQQ' });
 launch('server/start-tts.mjs', { required: false, name: 'Bert-VITS2' });
 launch('server/server.mjs', { name: 'ATRI Chat host' });

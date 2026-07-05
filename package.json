@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "serve": "node server/server.mjs",
     "tts": "node server/start-tts.mjs",
+    "qq": "node server/start-napcat.mjs",
     "start": "npm run build && node server/start-all.mjs",
     "data:export": "node tools/data-package.mjs export",
     "data:import": "node tools/data-package.mjs import",

@@ -19,5 +19,44 @@
     "noise": 0.6,
     "noiseW": 0.8,
     "length": 1.0
+  },
+  "qq": {
+    "enabled": true,
+    "webhookPath": "/api/qq/onebot",
+    "webhookToken": "",
+    "commandPrefix": "/ATRI",
+    "oneBotHttpBaseUrl": "http://127.0.0.1:3000",
+    "oneBotAccessToken": "",
+    "respondToPrivate": true,
+    "respondToGroupMention": true,
+    "allowedUserIds": [],
+    "allowedGroupIds": [],
+    "maxContextMessages": 20,
+    "autoSave": {
+      "enabled": true,
+      "intervalMinutes": 10,
+      "title": "[ATRI] QQ聊天存档"
+    },
+    "proactive": {
+      "enabled": true,
+      "intervalMinutes": 90,
+      "minIdleMinutes": 45,
+      "probability": 0.35,
+      "maxPerDay": 4,
+      "allowGroups": false,
+      "quietHours": {
+        "enabled": true,
+        "start": "23:30",
+        "end": "08:00"
+      }
+    },
+    "napcat": {
+      "autoStart": true,
+      "command": "",
+      "args": [],
+      "cwd": "",
+      "shell": "auto",
+      "webuiUrl": "http://127.0.0.1:6099"
+    }
   }
 }

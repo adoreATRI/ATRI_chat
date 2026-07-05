@@ -15,6 +15,7 @@ import {
 } from './lib/host-config.mjs';
 import { contentTypeFor, json, readBody, readJson, text } from './lib/http.mjs';
 import { assetsDir, dataDir, databasePath, distDir, projectDir } from './lib/paths.mjs';
+import { handleQqOneBot, qqPublicStatus, startQqAutomation } from './lib/qq-bot.mjs';
 
 let aiRequestSequence = 0;
 let ttsRequestSequence = 0;
@@ -71,6 +72,21 @@ const putModel = db.prepare(`
   ON CONFLICT(id) DO UPDATE SET name = excluded.name, manifest = excluded.manifest, updated_at = excluded.updated_at
 `);
 const removeModel = db.prepare('DELETE FROM live2d_models WHERE id = ?');
+
+function readStateValue(key, fallback = null) {
+  const row = selectState.get(key);
+  if (!row) return fallback;
+  try {
+    return JSON.parse(row.value);
+  } catch (error) {
+    console.warn(`Invalid state JSON for ${key}: ${error.message}`);
+    return fallback;
+  }
+}
+
+function writeStateValue(key, value) {
+  putState.run(key, JSON.stringify(value), now());
+}
 
 function bootstrapRepositoryAssets() {
   const bootstrapPath = join(dataDir, 'bootstrap', 'assets.json');
@@ -392,6 +408,50 @@ async function handleAiCompletion(req, res) {
   return responseStream.pipe(res);
 }
 
+async function completeAiText(messages, options = {}) {
+  const { appConfig, secrets } = hostConfig();
+  const credentials = aiCredentials(secrets);
+  const baseUrl = normalizeAiBaseUrl(credentials.baseUrl);
+  if (!baseUrl) throw new Error('请先在电脑的 Data/config/secret.env 配置 AI_BASE_URL。');
+
+  const requestId = ++aiRequestSequence;
+  const body = {
+    messages,
+    stream: false,
+    temperature: options.temperature ?? appConfig.ai.temperature,
+    model: appConfig.ai.model,
+  };
+  if (String(appConfig.ai.provider || '').toLowerCase() === 'deepseek') {
+    const thinkingEnabled = appConfig.ai.thinking === true;
+    body.thinking = { type: thinkingEnabled ? 'enabled' : 'disabled' };
+    if (thinkingEnabled) delete body.temperature;
+  }
+
+  const headers = { 'Content-Type': 'application/json' };
+  if (credentials.apiKey) headers.Authorization = `Bearer ${credentials.apiKey}`;
+  console.log(`[AI #${requestId} QQ] request model=${body.model}`);
+
+  let upstream;
+  try {
+    upstream = await fetch(aiEndpoint(appConfig, baseUrl, 'chat/completions'), {
+      body: JSON.stringify(body),
+      headers,
+      method: 'POST',
+    });
+  } catch (error) {
+    console.error(`[AI #${requestId} QQ] connection failed: ${error.message}`);
+    throw new Error(`无法连接 AI 服务：${error.message}`);
+  }
+
+  const responseBody = Buffer.from(await upstream.arrayBuffer());
+  const resultText = aiMessageFromResponse(responseBody);
+  console.log(`[AI #${requestId} QQ] response status=${upstream.status}${resultText ? ` text="${logPreview(resultText)}"` : ''}`);
+  if (!upstream.ok) {
+    throw new Error(resultText || `AI 服务返回 HTTP ${upstream.status}`);
+  }
+  return resultText;
+}
+
 async function handleAiModels(req, res) {
   const { appConfig, secrets } = hostConfig();
   const credentials = aiCredentials(secrets);
@@ -556,6 +616,22 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/health' && req.method === 'GET') {
       return json(res, 200, { ok: true, config: publicConfig() });
     }
+    if (url.pathname === '/api/qq/status' && req.method === 'GET') {
+      const { appConfig } = hostConfig();
+      return json(res, 200, qqPublicStatus(appConfig.qq));
+    }
+    {
+      const { appConfig } = hostConfig();
+      const qqWebhookPath = appConfig.qq?.webhookPath || defaultAppConfig.qq.webhookPath;
+      if (url.pathname === qqWebhookPath) {
+        return await handleQqOneBot(req, res, {
+          qqConfig: appConfig.qq,
+          readState: readStateValue,
+          writeState: writeStateValue,
+          completeChat: completeAiText,
+        });
+      }
+    }
     if (parts[0] === 'api' && parts[1] === 'config' && req.method === 'GET') {
       return json(res, 200, publicConfig());
     }
@@ -606,3 +682,11 @@ server.listen(port, host, () => {
   console.log(`ATRI Chat host is listening at http://${host}:${port}`);
   console.log(`Data directory: ${relative(projectDir, dataDir) || dataDir}`);
 });
+
+const stopQqAutomation = startQqAutomation({
+  getQqConfig: () => hostConfig().appConfig.qq,
+  readState: readStateValue,
+  writeState: writeStateValue,
+  completeChat: completeAiText,
+});
+server.on('close', stopQqAutomation);
